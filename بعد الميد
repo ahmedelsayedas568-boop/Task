@@ -1,0 +1,27 @@
+from dataclasses import dataclass
+
+@dataclass
+class Lecture:
+    name: str
+    start: int
+    finish: int
+
+
+def activity_selection(lectures):
+    ordered = sorted(
+        lectures,
+        key=lambda lecture: (lecture.finish, lecture.start)
+    )
+
+    selected = []
+    rejected = []
+    last_finish = float("-inf")
+
+    for lecture in ordered:
+        if lecture.start >= last_finish:
+            selected.append(lecture)
+            last_finish = lecture.finish
+        else:
+            rejected.append(lecture)
+
+    return ordered, selected, rejected
